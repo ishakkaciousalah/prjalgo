@@ -1,0 +1,44 @@
+algorithmic problematic_01:
+var i,j,k:int ;
+array:T[0..19]of integer;
+array:V[0..19]of integer;
+int n;
+begin 
+   read(n);
+    for i<-0 to n-1 do
+        read(T[i]);
+    done;
+
+    for j<-0 to n-1 do 
+        read(V[j]);
+    done;
+sum=0;
+   for i <- 0 to n-1 do                    // Début for i
+    for j <- 0 to n-1 do                // Début for j
+        if T[i] = V[j] then             // Test égalité
+            goto next_i;                // Trouvé → sauter
+        endif;                          // Fin du if (optionnel)
+    done;                               // Fin for j
+    // Si arrive ici → T[i] NON trouvé dans V
+    sum <- sum + T[i];                  // Ajouter T[i]
+next_i:
+done;   
+   for j <- 0 to n-1 do                    // Début for i
+    for i <- 0 to n-1 do                // Début for j
+        if T[i] = V[j] then             // Test égalité
+            goto next_j;                // Trouvé → sauter
+        endif;                          // Fin du if (optionnel)
+    done;                               // Fin for j
+    // Si arrive ici → V[j] NON trouvé dans V
+    sum <- sum + V[j];                
+next_i:
+done;   
+
+    write(sum);
+
+END
+
+
+
+
+           
